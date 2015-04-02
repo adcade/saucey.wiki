@@ -1,5 +1,4 @@
 #sauc·ey
--------
 *intoxicated, drunk, or under the influence*
 >Last night we went out to celebrate and got saucey at the bar off henessy.
 
