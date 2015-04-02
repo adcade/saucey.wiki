@@ -1,16 +1,4 @@
-#Get Started
-Running your first test suite locally or against the cloud is as easy as running two command lines.
-
-## Dependancies
-On Mac OS X, (with the exception of LAMP for Windows) saucey requires the below dependancies. For now, go ahead and jump to the `Composer Install` section, and do **NOT** download any of these dependancies unless there are errors thrown upon running `php composer.phar install` or `php composer.phar update` in terminal.
-
-1. [XCode](https://developer.apple.com/xcode/downloads/) & [Developer Tools](http://stackoverflow.com/questions/9329243/xcode-4-4-and-later-install-command-line-tools)
-2. [PHP](http://php-osx.liip.ch/)
-3. [Java JDK](http://www.oracle.com/technetwork/java/javase/downloads/jdk7-downloads-1880260.html), see [documentation](http://docs.oracle.com/javase/7/docs/webnotes/install/mac/mac-jdk.html)
-4. [cURL](http://curl.haxx.se/download.html)
-5. [WAMP](http://www.wampserver.com/en/) `Windows Only`
-
-##Pour a glass
+#Pour a glass
 Instead of downloading dependancies one by one, install all dependancies with composer.
 
 1. From the root of the project, run:
@@ -94,3 +82,29 @@ Feature: SOAP & REST API Funtionality
 		./saucey drunk web mac chrome
 
 6. Then, go to [https://saucelabs.com/account](https://saucelabs.com/) and view your running/completed tests. There are meta-data, screenshots and video recordings of the entire suite available.
+
+###Mobile & Tablet w/ SauceLabs
+For iOS:
+
+	./saucey drunk check ios_phone
+
+	./saucey drunk check ios_tablet
+
+	./saucey drunk check ios_tablet_landscape
+
+For Android:
+
+	./saucey drunk check android_phone
+
+	./saucey drunk check android_tablet
+
+	./saucey drunk check android_tablet_landscape
+
+# Dependancies
+On Mac OS X, (with the exception of LAMP for Windows) saucey requires the below dependancies. For now, the `Pour a glass` section above should cover all dependancies. However, if there are errors thrown upon running `php composer.phar install` or `php composer.phar update` in terminal you can reference the sources below.
+
+1. [XCode](https://developer.apple.com/xcode/downloads/) & [Developer Tools](http://stackoverflow.com/questions/9329243/xcode-4-4-and-later-install-command-line-tools)
+2. [PHP](http://php-osx.liip.ch/)
+3. [Java JDK](http://www.oracle.com/technetwork/java/javase/downloads/jdk7-downloads-1880260.html), see [documentation](http://docs.oracle.com/javase/7/docs/webnotes/install/mac/mac-jdk.html)
+4. [cURL](http://curl.haxx.se/download.html)
+5. [WAMP](http://www.wampserver.com/en/) `Windows Only`
