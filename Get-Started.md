@@ -22,11 +22,15 @@ Instead of downloading dependancies one by one, install all dependancies with co
 		php composer.phar update
 
 
-2. For testing against the `cloud`:
+2. Then run:
+
+		./saucey init
+
+3. For testing against the `cloud`:
 
 		./saucey drunk @<tag> <environment> <browser>
 
-3. For testing `locally`:
+4. For testing `locally`:
 
 		./start_selnium <environment>
 
@@ -37,9 +41,9 @@ Instead of downloading dependancies one by one, install all dependancies with co
 #Examples
 ##Local w/ [Selenium](http://docs.seleniumhq.org/) - Tipsy
 
-1. View saucy intro by running:
+1. Initialize saucey by running:
 
-		./saucey
+		./saucey init
 
 2. Start selenium via:
 
@@ -78,11 +82,15 @@ Feature: SOAP & REST API Funtionality
 ```
 
 ##Cloud w/ [SauceLabs](saucelabs.com) - Drunk
-1. Sign up and register for a **free** [SauceLabs](https://saucelabs.com/) account.
-2. Get your username and api-key. *Should be available via /account.* Copy the info into your clipboard.
-3. Open the `behat.yml` file with your favorite IDE and replace username:api-key with your real user name and api-key. Save.
-4. Run a sanity suite via:
+1. Initialize saucey by running:
+
+		./saucey init
+
+2. Sign up and register for a **free** [SauceLabs](https://saucelabs.com/) account.
+3. Get your username and api-key. *Should be available via /account.* Copy the info into your clipboard.
+4. Open the `behat.yml` file with your favorite IDE and replace username:api-key with your real user name and api-key. Save.
+5. Run a sanity suite via:
 
 		./saucey drunk web mac chrome
 
-5. Then go to [https://saucelabs.com/account](https://saucelabs.com/) and view your running/completed tests. There are meta-data, screenshots and video recordings of the entire suite available.
+6. Then, go to [https://saucelabs.com/account](https://saucelabs.com/) and view your running/completed tests. There are meta-data, screenshots and video recordings of the entire suite available.
