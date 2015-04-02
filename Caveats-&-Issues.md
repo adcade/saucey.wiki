@@ -1,7 +1,7 @@
 ##Caveats
-1. To use the local_safari profile, in other words to test against a local version of Safari, go to:
+1. To use the `local_safari` profile, in other words to test against a local version of Safari, go to:
 
-	vendor/saucey/drivers/
+		vendor/saucey/drivers/
 	
 2. And install the `safari_extension.cer`
 3. Go preferences and make sure it is enabled.
