@@ -1,22 +1,32 @@
 #Get Started
-Hit the ground running. Install all dependancies with composer (may require a php installation, see [php-documents](http://php-osx.liip.ch/)).
+Running your first test suite locally or against the cloud is as easy as running two command lines.
 
-From the root of the project, run:
+## Dependancies
+On Mac OS X, (with the exception of LAMP for Windows) saucey requires the below dependancies. For now, go ahead and jump to the `Composer Install` section, and do **NOT** download any of these dependancies unless there are errors thrown upon running `php composer.phar install` or `php composer.phar update` in terminal.
 
-	php composer.phar install
+1. [XCode](https://developer.apple.com/xcode/downloads/) & [Developer Tools](http://stackoverflow.com/questions/9329243/xcode-4-4-and-later-install-command-line-tools)
+2. [PHP](http://php-osx.liip.ch/)
+3. [Java JDK](http://www.oracle.com/technetwork/java/javase/downloads/jdk7-downloads-1880260.html), see [documentation](http://docs.oracle.com/javase/7/docs/webnotes/install/mac/mac-jdk.html)
+4. [cURL](http://curl.haxx.se/download.html)
+5. [WAMP](http://www.wampserver.com/en/) `Windows Only`
 
-*or, if you've cloned/forked this repo before, run:*
+##Pour a glass
+Instead of downloading dependancies one by one, install all dependancies with composer.
 
-	php composer.phar update
+1. From the root of the project, run:
+
+		php composer.phar install
+
+	*or, if you've cloned/forked this repo before, run:*
+
+		php composer.phar update
 
 
-**Running your first suite as easy as running two command lines.**
-
-1. For testing against the `cloud`:
+2. For testing against the `cloud`:
 
 		./saucey drunk @<tag> <environment> <browser>
 
-2. For testing `locally`:
+3. For testing `locally`:
 
 		./start_selnium <environment>
 
@@ -40,8 +50,8 @@ From the root of the project, run:
 
 		./saucey tipsy api chrome
 
-5. Open a new finder window, then open `reports/check_suite/report.html`
-6. Press "Feature: I want to make sure this test suite is up and running" to open detail view for that test suite. You should see a bunch of tests like:
+5. Open a new finder window, then open `reports/saucey_report_api.html`
+6. Press "Feature: I want to make sure this test suite is up and running" to open detail view for that test suite. You should see a bunch of tests running, like:
 
 ```gherkin
 Feature: SOAP & REST API Funtionality
@@ -68,14 +78,11 @@ Feature: SOAP & REST API Funtionality
 ```
 
 ##Cloud w/ [SauceLabs](saucelabs.com) - Drunk
-1. Sign up and register for a FREE [SauceLabs](https://saucelabs.com/) account.
+1. Sign up and register for a **free** [SauceLabs](https://saucelabs.com/) account.
 2. Get your username and api-key. *Should be available via /account.* Copy the info into your clipboard.
-3. Download the REQUIRED behat.yml from [source](http://testweb.pw/adcade/Default/behat.yml)
-4. Open the file with your favorite IDE and replace username:api-key with your real user name and api-key. Save.
-5. View saucy intro by running:
-
-		./saucey
-
-6. Run a sanity suite via:
+3. Open the `behat.yml` file with your favorite IDE and replace username:api-key with your real user name and api-key. Save.
+4. Run a sanity suite via:
 
 		./saucey drunk web mac chrome
+
+5. Then go to [https://saucelabs.com/account](https://saucelabs.com/) and view your running/completed tests. There are meta-data, screenshots and video recordings of the entire suite available.
