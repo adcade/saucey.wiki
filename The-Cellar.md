@@ -1,4 +1,3 @@
-#The Cellar
 The following information & step definitions are available by running: `vendor/bin/behat -di` or `vendor/bin/behat -dl` from the root of the repository.
 
 ##Available hooks & definitions

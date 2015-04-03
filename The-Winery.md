@@ -1,5 +1,3 @@
-#The Winery
-
 ##Ingredients (components)
 The below components make this tool functional. This repository is powered by:
 ### Composer
