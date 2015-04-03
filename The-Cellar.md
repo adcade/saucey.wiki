@@ -1,77 +1,354 @@
 #The Cellar
-MOAR information & step definitions are available by running: `vendor/bin/behat -di` or `vendor/bin/behat -dl` from the root of the repository.
-
-| indicator | definition |
-| --- | --- |
-| Given^^^ | `Given`, `When`, `And` are interchangeable |
-| Given^^ | `Given`, `And` are interchangeable |
-| When^ | `When`, `And` are interchangeable |
-| Then^ | `Then`, `And` are interchangeable |
-| element^^^ | `field`, `link`, `button` are interchangeable | 
-| id^^^ | `id`, `name`, `value` are interchangeable |
-| - col1 - col2 - | markdown table with pipe line |
-| - col1 - col2 - - col1 - col2 - | markdown table with pipe lines and line breaks |
-| context^^^ | `body text`, `value(s)`, `value(s) from JSON` are interchangeable |
-| requestType^^^ | `GET`, `PUT`, `DELETE`, `POST`, `OPTIONS` are interchangeable |
-
+The following information & step definitions are available by running: `vendor/bin/behat -di` or `vendor/bin/behat -dl` from the root of the repository.
 
 ##Available hooks & definitions
 
-| type | gherkin step | example | from context |
-| --- | --- | --- |
-| web | Given^^ I am on "value" | Given I am on "/" | WebContext |
-| web | Given^^ I am on homepage | Given I am on homepage | WebContext |
-| web | Given^^^ I wait for # seconds | And I wait for 2 seconds | WebContext |
-| web | Given^^^ I set browser window size to "#" x "#" | And I set browser window size to "1800" x "1200" | WebContext |
-| web | Given^^^ I hover over the element "id" | When I hover over the element "sign-up-button" | WebContext |
-| web | Given^^^ I confirm the popup | And I confirm the popup I confirm the popup | WebContext |
-| web | When^ I cancel the popup | And I cancel the popup | WebContext |
-| web | When^ I should see "string" in popup | And I should see "Hello" in popup | WebContext |
-| web | When^ I fill "string" in popup | When I fill "Hey" in popup | WebContext |
-| web | Given^^^ I click on the element with xpath "xpath" | And I click on the element with xpath '//*[@id="button""]' | WebContext |
-| web | Given^^^ I click "id" | When I click "sign-up-button" | WebContext |
-| web | Given^^^ I scroll to the bottom | And I scroll to the top | WebContext |
-| web | Given^^^ I scroll to the top | And I scroll to the top | WebContext |
-| web | Given^^^ I scroll to the "id" element^^^ | When I scroll to the "sign-up" link | WebContext |
-| web | Given I am on a new session | Given I am on a new session | WebContext |
-| web | Given^^^ I go to the homepage | And I go to the homepage | WebContext |
-| web | And^^ I go to "value" | And^^ I go to "http://google.com" | WebContext |
-| web | Given^^^ I reload the page | When I reload the page | WebContext |
-| web | Given^^^ I move backward one page | And I move backward one page | WebContext |
-| web | Given^^^ I move forward one page | And I move forward one page | WebContext |
-| web | Given^^^ I press "id" | And I press "sign-up-button" | WebContext |
-| web | Given^^^ I follow "id" | And I follow "sign-up-link" | WebContext |
-| web | Given^^^ I fill in "id" with "value" | And I fill in "first-name" with "bruce" | WebContext |
-| web | Given^^^ I fill in "value" for "form" | And I fill in "Wayne" for "last-name" | WebContext |
-| web | When^  I fill in the following: | When I fill in the following:  - email - bruce.wayne@wayneenterprise.com -  - phone - 555-111-1234 - | WebContext |
-| web | When^ I select "option" from "id^^^" | And I select "male" from "gender" | WebContext |
-| web | When^ I additionally select "option" from "id^^^" | And I select "male" from "gender" | WebContext |
-| web | When^ I check "id^^^" | And I check "entrepreneur" | WebContext |
-| web | When^  I uncheck "id^^^" | And I uncheck "hero" | WebContext |
-| web | When^ I attach the file "path/to/item" to "id^^^" | When I attach the file "saucey/config/service.json" to "service" | WebContext |
-| web | Then^ I should be on homepage | Then I should be on "http://google.com/?q=who+is+batman" | WebContext |
-| web | Then^ I should be on "value" | And I should be on homepage | WebContext |
-| web | Then^ the url should match "value" | Then the url should match "newyorktimes" | WebContext |
-| web | Then^ the response status code should be "#" | Then the response status code should be "200" | WebContext |
-| web | Then^ the response status code should not be "#" | Then the response status code should not be "503" | WebContext |
-| web | Then^ I should see "string" | Then I should see "Bruce Wayne is not Batman" | WebContext |
-| web | Then^ I should not see "string" | Then I should not see "Bruce Wayne is Batman" | WebContext |
-| web | Then^ the response should contain "value" | Then the response should contain "hero: 0" | WebContext |
-| web | Then^ the response should not contain "value" | Then the response should not contain "hero: 1" | WebContext |
-| api | Given^ I authenticated as "user" | And I am authenticated as "bruceWayne" | APIContext |
-| api | Given^^^ I call(ed) "value" | And I called "/heroes/list" | APIContext |
-| api | Given^^ I call(ed) "value" with the following context^^^: | When I called "heroes/list/query/":  - name - bruce wayne -  - user-agent - Safari WebKit -  | APIContext |
-| api | Then^ I get a response with a status code of # | Then I get a response with a status code of 200 | APIContext |
-| api | Then^ I get a successful response | Then I get a successful response | APIContext |
-| api | Then^ I get a unsuccessful response | Then I get a unsuccessful response | APIContext |
-| api | Then^ the response contains the following value(s): | Then the response contains the following values:  - name - bruce wayne -  - user-agent - Safari WebKit - | APIContext |
-| api | Then the response contains # resource(s) with the following data: | Then the response contains 5 resources with the following data | APIContext |
-| api | Given^^^ I set header "id" with value "value" | And I set header "userId" with value "1" | APIContext |
-| api | Given^ I send a requestType^^^ request to "/heroes/list" with values: | Given I send a GET request to "/heroes/list" with values:  - name - bruce wayne -  - user-agent - Safari WebKit - | APIContext |
-| api | Then^ the response should contain json: | Then the response should contain json:  { id : 1 } | APIContext |
-| api | Then^ the response should not contain json: | Then the response should not contain json:  { id : 1 } | APIContext |
-| shell | Given I am in a directory "value" | Given I am in a directory "/user/bwayne/desktop" | ShellContext |
-| shell | When^ I run "command" | When I run "cat ./whoIsBatman.txt" | ShellContext |
-| shell | Then^ I should see: | Then I should see: """.DS_Store""" | ShellContext |
+	web | Given /^I wait for (\d+) seconds$/
+	    | at `FeatureContext::iWaitForSeconds()`
+	
+	web | Given /^I set browser window size to "([^"]*)" x "([^"]*)"$/
+	    | at `FeatureContext::iSetBrowserWindowSizeToX()`
+	
+	web | When /^I hover over the element "([^"]*)"$/
+	    | at `FeatureContext::iHoverOverTheElement()`
+	
+	web | When /^I confirm the popup$/
+	    | at `FeatureContext::confirmPopup()`
+	
+	web | When /^(?:|I )cancel the popup$/
+	    | at `FeatureContext::cancelPopup()`
+	
+	web | When /^I should see "([^"]*)" in popup$/
+	    | at `FeatureContext::assertPopupMessage()`
+	
+	web | When /^(?:|I )fill "([^"]*)" in popup$/
+	    | at `FeatureContext::setPopupText()`
+	
+	web | Given /^I click on the element with xpath "([^"]*)"$/
+	    | at `FeatureContext::iClickOnTheElementWithXpath2()`
+	
+	web | When /^I click on the element with xpath \'([^\']*)\'$/
+	    | at `FeatureContext::iClickOnTheElementWithXPath()`
+	
+	web | Given /^I click "([^"]*)"/
+	    | at `FeatureContext::iClick()`
+	
+	web | Given /^I scroll to the bottom$/
+	    | at `FeatureContext::iScrollToBottom()`
+	
+	web | Given /^I scroll to the top$/
+	    | at `FeatureContext::iScrollToTop()`
+	
+	web | Given /^I scroll to the "([^"]*)" (field|link|button)$/
+	    | Scroll to a certain element by label.
+	    | Requires an "id" attribute to uniquely identify the element in the document.
+	    | Example: Given I scroll to the "Submit" button
+	    | Example: Given I scroll to the "My Date" field
+	    | at `FeatureContext::iScrollToField()`
+	
+	web | Given /^I am on a new session$/
+	    | at `FeatureContext::iAmOnANewSession()`
+	
+	web | When /^I click ad coordinates$/
+	    | at `FeatureContext::iClickAdCoordinates()`
+	
+	web | Given /^(?:|I )am on (?:|the )homepage$/
+	    | Opens homepage.
+	    | at `FeatureContext::iAmOnHomepage()`
+	
+	web | When /^(?:|I )go to (?:|the )homepage$/
+	    | Opens homepage.
+	    | at `FeatureContext::iAmOnHomepage()`
+	
+	web | Given /^(?:|I )am on "(?P<page>[^"]+)"$/
+	    | Opens specified page.
+	    | at `FeatureContext::visit()`
+	
+	web | When /^(?:|I )go to "(?P<page>[^"]+)"$/
+	    | Opens specified page.
+	    | at `FeatureContext::visit()`
+	
+	web | When /^(?:|I )reload the page$/
+	    | Reloads current page.
+	    | at `FeatureContext::reload()`
+	
+	web | When /^(?:|I )move backward one page$/
+	    | Moves backward one page in history.
+	    | at `FeatureContext::back()`
+	
+	web | When /^(?:|I )move forward one page$/
+	    | Moves forward one page in history
+	    | at `FeatureContext::forward()`
+	
+	web | When /^(?:|I )press "(?P<button>(?:[^"]|\\")*)"$/
+	    | Presses button with specified id|name|title|alt|value.
+	    | at `FeatureContext::pressButton()`
+	
+	web | When /^(?:|I )follow "(?P<link>(?:[^"]|\\")*)"$/
+	    | Clicks link with specified id|title|alt|text.
+	    | at `FeatureContext::clickLink()`
+	
+	web | When /^(?:|I )fill in "(?P<field>(?:[^"]|\\")*)" with "(?P<value>(?:[^"]|\\")*)"$/
+	    | Fills in form field with specified id|name|label|value.
+	    | at `FeatureContext::fillField()`
+	
+	web | When /^(?:|I )fill in "(?P<field>(?:[^"]|\\")*)" with:$/
+	    | Fills in form field with specified id|name|label|value.
+	    | at `FeatureContext::fillField()`
+	
+	web | When /^(?:|I )fill in "(?P<value>(?:[^"]|\\")*)" for "(?P<field>(?:[^"]|\\")*)"$/
+	    | Fills in form field with specified id|name|label|value.
+	    | at `FeatureContext::fillField()`
+	
+	web | When /^(?:|I )fill in the following:$/
+	    | Fills in form fields with provided table.
+	    | at `FeatureContext::fillFields()`
+	
+	web | When /^(?:|I )select "(?P<option>(?:[^"]|\\")*)" from "(?P<select>(?:[^"]|\\")*)"$/
+	    | Selects option in select field with specified id|name|label|value.
+	    | at `FeatureContext::selectOption()`
+	
+	web | When /^(?:|I )additionally select "(?P<option>(?:[^"]|\\")*)" from "(?P<select>(?:[^"]|\\")*)"$/
+	    | Selects additional option in select field with specified id|name|label|value.
+	    | at `FeatureContext::additionallySelectOption()`
+	
+	web | When /^(?:|I )check "(?P<option>(?:[^"]|\\")*)"$/
+	    | Checks checkbox with specified id|name|label|value.
+	    | at `FeatureContext::checkOption()`
+	
+	web | When /^(?:|I )uncheck "(?P<option>(?:[^"]|\\")*)"$/
+	    | Unchecks checkbox with specified id|name|label|value.
+	    | at `FeatureContext::uncheckOption()`
+	
+	web | When /^(?:|I )attach the file "(?P<path>[^"]*)" to "(?P<field>(?:[^"]|\\")*)"$/
+	    | Attaches file to field with specified id|name|label|value.
+	    | at `FeatureContext::attachFileToField()`
+	
+	web | Then /^(?:|I )should be on "(?P<page>[^"]+)"$/
+	    | Checks, that current page PATH is equal to specified.
+	    | at `FeatureContext::assertPageAddress()`
+	
+	web | Then /^(?:|I )should be on (?:|the )homepage$/
+	    | Checks, that current page is the homepage.
+	    | at `FeatureContext::assertHomepage()`
+	
+	web | Then /^the (?i)url(?-i) should match (?P<pattern>"(?:[^"]|\\")*")$/
+	    | Checks, that current page PATH matches regular expression.
+	    | at `FeatureContext::assertUrlRegExp()`
+	
+	web | Then /^the response status code should be (?P<code>\d+)$/
+	    | Checks, that current page response status is equal to specified.
+	    | at `FeatureContext::assertResponseStatus()`
+	
+	web | Then /^the response status code should not be (?P<code>\d+)$/
+	    | Checks, that current page response status is not equal to specified.
+	    | at `FeatureContext::assertResponseStatusIsNot()`
+	
+	web | Then /^(?:|I )should see "(?P<text>(?:[^"]|\\")*)"$/
+	    | Checks, that page contains specified text.
+	    | at `FeatureContext::assertPageContainsText()`
+	
+	web | Then /^(?:|I )should not see "(?P<text>(?:[^"]|\\")*)"$/
+	    | Checks, that page doesn't contain specified text.
+	    | at `FeatureContext::assertPageNotContainsText()`
+	
+	web | Then /^(?:|I )should see text matching (?P<pattern>"(?:[^"]|\\")*")$/
+	    | Checks, that page contains text matching specified pattern.
+	    | at `FeatureContext::assertPageMatchesText()`
+	
+	web | Then /^(?:|I )should not see text matching (?P<pattern>"(?:[^"]|\\")*")$/
+	    | Checks, that page doesn't contain text matching specified pattern.
+	    | at `FeatureContext::assertPageNotMatchesText()`
+	
+	web | Then /^the response should contain "(?P<text>(?:[^"]|\\")*)"$/
+	    | Checks, that HTML response contains specified string.
+	    | at `FeatureContext::assertResponseContains()`
+	
+	web | Then /^the response should not contain "(?P<text>(?:[^"]|\\")*)"$/
+	    | Checks, that HTML response doesn't contain specified string.
+	    | at `FeatureContext::assertResponseNotContains()`
+	
+	web | Then /^(?:|I )should see "(?P<text>(?:[^"]|\\")*)" in the "(?P<element>[^"]*)" element$/
+	    | Checks, that element with specified CSS contains specified text.
+	    | at `FeatureContext::assertElementContainsText()`
+	
+	web | Then /^(?:|I )should not see "(?P<text>(?:[^"]|\\")*)" in the "(?P<element>[^"]*)" element$/
+	    | Checks, that element with specified CSS doesn't contain specified text.
+	    | at `FeatureContext::assertElementNotContainsText()`
+	
+	web | Then /^the "(?P<element>[^"]*)" element should contain "(?P<value>(?:[^"]|\\")*)"$/
+	    | Checks, that element with specified CSS contains specified HTML.
+	    | at `FeatureContext::assertElementContains()`
+	
+	web | Then /^the "(?P<element>[^"]*)" element should not contain "(?P<value>(?:[^"]|\\")*)"$/
+	    | Checks, that element with specified CSS doesn't contain specified HTML.
+	    | at `FeatureContext::assertElementNotContains()`
+	
+	web | Then /^(?:|I )should see an? "(?P<element>[^"]*)" element$/
+	    | Checks, that element with specified CSS exists on page.
+	    | at `FeatureContext::assertElementOnPage()`
+	
+	web | Then /^(?:|I )should not see an? "(?P<element>[^"]*)" element$/
+	    | Checks, that element with specified CSS doesn't exist on page.
+	    | at `FeatureContext::assertElementNotOnPage()`
+	
+	web | Then /^the "(?P<field>(?:[^"]|\\")*)" field should contain "(?P<value>(?:[^"]|\\")*)"$/
+	    | Checks, that form field with specified id|name|label|value has specified value.
+	    | at `FeatureContext::assertFieldContains()`
+	
+	web | Then /^the "(?P<field>(?:[^"]|\\")*)" field should not contain "(?P<value>(?:[^"]|\\")*)"$/
+	    | Checks, that form field with specified id|name|label|value doesn't have specified value.
+	    | at `FeatureContext::assertFieldNotContains()`
+	
+	web | Then /^the "(?P<checkbox>(?:[^"]|\\")*)" checkbox should be checked$/
+	    | Checks, that checkbox with specified in|name|label|value is checked.
+	    | at `FeatureContext::assertCheckboxChecked()`
+	
+	web | Then /^the checkbox "(?P<checkbox>(?:[^"]|\\")*)" (?:is|should be) checked$/
+	    | Checks, that checkbox with specified in|name|label|value is checked.
+	    | at `FeatureContext::assertCheckboxChecked()`
+	
+	web | Then /^the "(?P<checkbox>(?:[^"]|\\")*)" checkbox should not be checked$/
+	    | Checks, that checkbox with specified in|name|label|value is unchecked.
+	    | at `FeatureContext::assertCheckboxNotChecked()`
+	
+	web | Then /^the checkbox "(?P<checkbox>(?:[^"]|\\")*)" should (?:be unchecked|not be checked)$/
+	    | Checks, that checkbox with specified in|name|label|value is unchecked.
+	    | at `FeatureContext::assertCheckboxNotChecked()`
+	
+	web | Then /^the checkbox "(?P<checkbox>(?:[^"]|\\")*)" is (?:unchecked|not checked)$/
+	    | Checks, that checkbox with specified in|name|label|value is unchecked.
+	    | at `FeatureContext::assertCheckboxNotChecked()`
+	
+	web | Then /^(?:|I )should see (?P<num>\d+) "(?P<element>[^"]*)" elements?$/
+	    | Checks, that (?P<num>\d+) CSS elements exist on the page
+	    | at `FeatureContext::assertNumElements()`
+	
+	web | Then /^print current URL$/
+	    | Prints current URL to console.
+	    | at `FeatureContext::printCurrentUrl()`
+	
+	web | Then /^print last response$/
+	    | Prints last response to console.
+	    | at `FeatureContext::printLastResponse()`
+	
+	web | Then /^show last response$/
+	    | Opens last response content in browser.
+	    | at `FeatureContext::showLastResponse()`
+	
+	shell | Given /^I am in a directory "([^"]*)"$/
+	      | Changes directory to :directory requested.
+	      | at `ShellContext::iAmInADirectory()`
+	
+	shell | When /^I run "([^"]*)"$/
+	      | Runs a command line argument.
+	      | at `ShellContext::iRun()`
+	
+	shell | Then I should see:
+	      | Asserts against previously run command line argument.
+	      | at `ShellContext::iShouldSee()`
+	
+	api | Given /^I authenticated as "(\S+)"$/
+	    | Calls specified command
+	    | at `Behat\GuzzleExtension\Context\GuzzleContext::iAuthenticateAs()`
+	
+	api | When /^I authenticate as "(\S+)"$/
+	    | Calls specified command
+	    | at `Behat\GuzzleExtension\Context\GuzzleContext::iAuthenticateAs()`
+	
+	api | Given /^I called "(\S+)"$/
+	    | Calls specified command
+	    | at `Behat\GuzzleExtension\Context\GuzzleContext::iCallCommand()`
+	
+	api | When /^I call "(\S+)"$/
+	    | Calls specified command
+	    | at `Behat\GuzzleExtension\Context\GuzzleContext::iCallCommand()`
+	
+	api | Given /^I called "(\S+)" with the following body text:$/
+	    | Calls specified command with text
+	    | at `Behat\GuzzleExtension\Context\GuzzleContext::iCallCommandWithBodyText()`
+	
+	api | When /^I call "(\S+)" with the following body text:$/
+	    | Calls specified command with text
+	    | at `Behat\GuzzleExtension\Context\GuzzleContext::iCallCommandWithBodyText()`
+	
+	api | Given /^I called "(\S+)" with the following value(s?):$/
+	    | Calls specified command with fields
+	    | at `Behat\GuzzleExtension\Context\GuzzleContext::iCallCommandWithValue()`
+	
+	api | When /^I call "(\S+)" with the following value(s?):$/
+	    | Calls specified command with fields
+	    | at `Behat\GuzzleExtension\Context\GuzzleContext::iCallCommandWithValue()`
+	
+	api | Given /^I called "(\S+)" with the following value(s?) from JSON:$/
+	    | Calls specified command with fields
+	    | at `Behat\GuzzleExtension\Context\GuzzleContext::iCallCommandWithValueFromJSON()`
+	
+	api | When /^I call "(\S+)" with the following value(s?) from JSON:$/
+	    | Calls specified command with fields
+	    | at `Behat\GuzzleExtension\Context\GuzzleContext::iCallCommandWithValueFromJSON()`
+	
+	api | Then I get a response with a status code of :code
+	    | at `Behat\GuzzleExtension\Context\GuzzleContext::iGetAResponseWithAStatusCodeOf()`
+	
+	api | Then I get a successful response
+	    | at `Behat\GuzzleExtension\Context\GuzzleContext::iGetASuccessfulResponse()`
+	
+	api | Then I get an unsuccessful response with a status code of :code
+	    | at `Behat\GuzzleExtension\Context\GuzzleContext::iGetAnUnsuccessfulResponseWithAStatusCodeOf()`
+	
+	api | Then the response contains the following value(s):
+	    | at `Behat\GuzzleExtension\Context\GuzzleContext::theResponseContainsTheFollowingValue()`
+	
+	api | Then the response contains :count resource(s) with the following data:
+	    | at `Behat\GuzzleExtension\Context\GuzzleContext::theResponseContainsResourceWithTheFollowingData()`
+	
+	api | Then /^the response is stored as "(\S+)"$/
+	    | at `Behat\GuzzleExtension\Context\GuzzleContext::theResponseIsStored()`
+	
+	api | Given /^I am authenticating as "([^"]*)" with "([^"]*)" password$/
+	    | Adds Basic Authentication header to next request.
+	    | at `APIContext::iAmAuthenticatingAs()`
+	
+	api | Given /^I set header "([^"]*)" with value "([^"]*)"$/
+	    | Sets a HTTP Header.
+	    | at `APIContext::iSetHeaderWithValue()`
+	
+	api | When /^(?:I )?send a ([A-Z]+) request to "([^"]+)"$/
+	    | Sends HTTP request to specific relative URL.
+	    | at `APIContext::iSendARequest()`
+	
+	api | When /^(?:I )?send a ([A-Z]+) request to "([^"]+)" with values:$/
+	    | Sends HTTP request to specific URL with field values from Table.
+	    | at `APIContext::iSendARequestWithValues()`
+	
+	api | When /^(?:I )?send a ([A-Z]+) request to "([^"]+)" with body:$/
+	    | Sends HTTP request to specific URL with raw body from PyString.
+	    | at `APIContext::iSendARequestWithBody()`
+	
+	api | When /^(?:I )?send a ([A-Z]+) request to "([^"]+)" with form data:$/
+	    | Sends HTTP request to specific URL with form data from PyString.
+	    | at `APIContext::iSendARequestWithFormData()`
+	
+	api | Then /^(?:the )?response code should be (\d+)$/
+	    | Checks that response has specific status code.
+	    | at `APIContext::theResponseCodeShouldBe()`
+	
+	api | Then /^(?:the )?response should contain "([^"]*)"$/
+	    | Checks that response body contains specific text.
+	    | at `APIContext::theResponseShouldContain()`
+	
+	api | Then /^(?:the )?response should not contain "([^"]*)"$/
+	    | Checks that response body doesn't contains specific text.
+	    | at `APIContext::theResponseShouldNotContain()`
+	
+	api | Then /^(?:the )?response should contain json:$/
+	    | Checks that response body contains JSON from PyString.
+	    | at `APIContext::theResponseShouldContainJson()`
+	
+	api | Then print response
+	    | Prints last response body.
+	    | at `APIContext::printResponse()`
 
-Again, there are many more step definitions available from running `vendor/bin/behat -di` or `vendor/bin/behat -dl` from the root of the repository. In addition, the comments within the code is highlighted, so the details are helpful. Thanks to [@everzet](https://github.com/everzet)!
+
+Thanks to [@everzet](https://github.com/everzet)!
