@@ -1,5 +1,7 @@
 1. [Home](https://github.com/adcade/saucey/wiki)  
 1. [Get Started](https://github.com/adcade/saucey/wiki/Get-Started)   
 1. [Reporting & MOAR](https://github.com/adcade/saucey/wiki/Reporting-&-MOAR)  
-1. [Caveats & Issues](https://github.com/adcade/saucey/wiki/Caveats-&-Issues)  
+1. [Caveats & Issues](https://github.com/adcade/saucey/wiki/Caveats-&-Issues)
+1. [The Cellar (available hooks & definitions)](https://github.com/adcade/saucey/wiki/The-Cellar)  
+1. [The Winery (how the geniuses set it up)](https://github.com/adcade/saucey/wiki/The-Winery)  
 1. [The Future](https://github.com/adcade/saucey/wiki/The-Future)  
