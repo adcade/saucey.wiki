@@ -1,5 +1,5 @@
 #Pour a glass
-Instead of downloading dependancies one by one, install all dependancies with composer.
+Install all dependancies through composer, if you run in to any issues please see `Dependancies` below examples.
 
 1. From the root of the project, run:
 
@@ -26,8 +26,8 @@ Instead of downloading dependancies one by one, install all dependancies with co
 
 		./saucey sober @<tag> <browser>
 
-#Examples
-##Local w/ [Selenium](http://docs.seleniumhq.org/) - Tipsy
+##Shots! (examples)
+###Local w/ [Selenium](http://docs.seleniumhq.org/) - Tipsy
 
 1. Initialize saucey by running:
 
@@ -69,21 +69,21 @@ Feature: SOAP & REST API Funtionality
         ]
 ```
 
-##Cloud w/ [SauceLabs](saucelabs.com) - Drunk
+###Cloud w/ [SauceLabs](saucelabs.com) - Drunk
 1. Initialize saucey by running:
 
 		./saucey init
 
 2. Sign up and register for a **free** [SauceLabs](https://saucelabs.com/) account.
 3. Get your username and api-key. *Should be available via /account.* Copy the info into your clipboard.
-4. Open the `behat.yml` file with your favorite IDE and replace username:api-key with your real user name and api-key. Save.
+4. Open the `behat.yml` file with your favorite IDE and replace all instances of username:api-key with your real user name and api-key. Save.
 5. Run a sanity suite via:
 
 		./saucey drunk web mac chrome
 
-6. Then, go to [https://saucelabs.com/account](https://saucelabs.com/) and view your running/completed tests. There are meta-data, screenshots and video recordings of the entire suite available.
+6. Then, go to [https://saucelabs.com/account](https://saucelabs.com/) and view your running/completed tests. Navigate through and download meta-data, screenshots and video recordings of the entire suite.
 
-###Mobile & Tablet w/ SauceLabs
+###Mobile & Tablet
 For iOS:
 
 	./saucey drunk check ios_phone
@@ -100,11 +100,21 @@ For Android:
 
 	./saucey drunk check android_tablet_landscape
 
-# Dependancies
-On Mac OS X, (with the exception of LAMP for Windows) saucey requires the below dependancies. For now, the `Pour a glass` section above should cover all dependancies. However, if there are errors thrown upon running `php composer.phar install` or `php composer.phar update` in terminal you can reference the sources below.
+####localhost testing on the cloud
+To test something on a localhost in the cloud, you can open a tunnel with sauce connect. With your username and api-key/access_key from the steps above, run:
+
+	vendor/bin/sauce_config user_name access_key
+
+To start the connect tunnel:
+
+	vendor/sauce/connect/bin/sauce_connect 
+
+## Dependancies
+On Mac OS X, (with the exception of LAMP for Windows) saucey requires the below dependancies. For now, the `Pour a glass` section above should cover all dependancies. However, if there are errors thrown upon running `php composer.phar install` or `php composer.phar update` in terminal you can reference the sources below. They should also be maintained. 
+
 
 1. [XCode](https://developer.apple.com/xcode/downloads/) & [Developer Tools](http://stackoverflow.com/questions/9329243/xcode-4-4-and-later-install-command-line-tools)
-2. [PHP](http://php-osx.liip.ch/)
-3. [Java JDK](http://www.oracle.com/technetwork/java/javase/downloads/jdk7-downloads-1880260.html), see [documentation](http://docs.oracle.com/javase/7/docs/webnotes/install/mac/mac-jdk.html)
-4. [cURL](http://curl.haxx.se/download.html)
-5. [WAMP](http://www.wampserver.com/en/) `Windows Only`
+2. [Java JDK](http://www.oracle.com/technetwork/java/javase/downloads/jdk7-downloads-1880260.html), see [documentation](http://docs.oracle.com/javase/7/docs/webnotes/install/mac/mac-jdk.html)
+3. [cURL](http://curl.haxx.se/download.html)
+4. [WAMP](http://www.wampserver.com/en/) `Windows Only`
+5. [PHP](http://php-osx.liip.ch/) *just incase, should be covered by composer.*

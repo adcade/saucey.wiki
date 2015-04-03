@@ -1,5 +1,5 @@
-#sauc·ey
-*intoxicated, drunk, or under the influence*
+#sauc·ey[*](http://www.urbandictionary.com/define.php?term=saucey)
+[ /ˈsɑː-/ ] *intoxicated, drunk, or under the influence*
 >Last night we went out to celebrate and got saucey at the bar off henessy.
 
 ##What this is?
@@ -15,7 +15,3 @@ This framework allows testers to:
 * Set server-side, front-end and functional assertions
 * Report coverage and pass-fail status of suites
 * Connect test suite(s) to a continuous integration system of choice
-
-##MOAR
-Find out more @ http://saucey.io  
-Fork the repo @ https://github.com/adcade/saucey.git  
