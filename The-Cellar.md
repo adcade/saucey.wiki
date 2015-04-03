@@ -9,7 +9,8 @@ MOAR information & step definitions are available by running: `vendor/bin/behat 
 | Then^ | `Then`, `And` are interchangeable |
 | element^^^ | `field`, `link`, `button` are interchangeable | 
 | id^^^ | `id`, `name`, `value` are interchangeable |
-| - col1 - col2 -| markdown table with pipe line |
+| - col1 - col2 - | markdown table with pipe line |
+| - col1 - col2 - - col1 - col2 - | markdown table with pipe lines and line breaks |
 | context^^^ | `body text`, `value(s)`, `value(s) from JSON` are interchangeable |
 | requestType^^^ | `GET`, `PUT`, `DELETE`, `POST`, `OPTIONS` are interchangeable |
 
@@ -42,7 +43,7 @@ MOAR information & step definitions are available by running: `vendor/bin/behat 
 | web | Given^^^ I follow "id" | And I follow "sign-up-link" | WebContext |
 | web | Given^^^ I fill in "id" with "value" | And I fill in "first-name" with "bruce" | WebContext |
 | web | Given^^^ I fill in "value" for "form" | And I fill in "Wayne" for "last-name" | WebContext |
-| web | When^  I fill in the following: | When I fill in the following: <br> - email - bruce.wayne@wayneenterprise.com - <br> - phone - 555-111-1234 - | WebContext |
+| web | When^  I fill in the following: | When I fill in the following:  - email - bruce.wayne@wayneenterprise.com -  - phone - 555-111-1234 - | WebContext |
 | web | When^ I select "option" from "id^^^" | And I select "male" from "gender" | WebContext |
 | web | When^ I additionally select "option" from "id^^^" | And I select "male" from "gender" | WebContext |
 | web | When^ I check "id^^^" | And I check "entrepreneur" | WebContext |
@@ -59,18 +60,18 @@ MOAR information & step definitions are available by running: `vendor/bin/behat 
 | web | Then^ the response should not contain "value" | Then the response should not contain "hero: 1" | WebContext |
 | api | Given^ I authenticated as "user" | And I am authenticated as "bruceWayne" | APIContext |
 | api | Given^^^ I call(ed) "value" | And I called "/heroes/list" | APIContext |
-| api | Given^^ I call(ed) "value" with the following context^^^: | When I called "heroes/list/query/": <br> - name - bruce wayne - <br> - user-agent - Safari WebKit -  | APIContext |
+| api | Given^^ I call(ed) "value" with the following context^^^: | When I called "heroes/list/query/":  - name - bruce wayne -  - user-agent - Safari WebKit -  | APIContext |
 | api | Then^ I get a response with a status code of # | Then I get a response with a status code of 200 | APIContext |
 | api | Then^ I get a successful response | Then I get a successful response | APIContext |
 | api | Then^ I get a unsuccessful response | Then I get a unsuccessful response | APIContext |
-| api | Then^ the response contains the following value(s): | Then the response contains the following values: <br> - name - bruce wayne - <br> - user-agent - Safari WebKit - | APIContext |
+| api | Then^ the response contains the following value(s): | Then the response contains the following values:  - name - bruce wayne -  - user-agent - Safari WebKit - | APIContext |
 | api | Then the response contains # resource(s) with the following data: | Then the response contains 5 resources with the following data | APIContext |
 | api | Given^^^ I set header "id" with value "value" | And I set header "userId" with value "1" | APIContext |
-| api | Given^ I send a requestType^^^ request to "/heroes/list" with values: | Given I send a GET request to "/heroes/list" with values: <br> - name - bruce wayne - <br> - user-agent - Safari WebKit - | APIContext |
-| api | Then^ the response should contain json: | Then the response should contain json: <br> { id : 1 } | APIContext |
-| api | Then^ the response should not contain json: | Then the response should not contain json: <br> { id : 1 } | APIContext |
+| api | Given^ I send a requestType^^^ request to "/heroes/list" with values: | Given I send a GET request to "/heroes/list" with values:  - name - bruce wayne -  - user-agent - Safari WebKit - | APIContext |
+| api | Then^ the response should contain json: | Then the response should contain json:  { id : 1 } | APIContext |
+| api | Then^ the response should not contain json: | Then the response should not contain json:  { id : 1 } | APIContext |
 | shell | Given I am in a directory "value" | Given I am in a directory "/user/bwayne/desktop" | ShellContext |
 | shell | When^ I run "command" | When I run "cat ./whoIsBatman.txt" | ShellContext |
-| shell | Then^ I should see: | Then I should see: <br>"""<br>.DS_Store<br>"""<br> | ShellContext |
+| shell | Then^ I should see: | Then I should see: """.DS_Store""" | ShellContext |
 
 Again, there are many more step definitions available from running `vendor/bin/behat -di` or `vendor/bin/behat -dl` from the root of the repository. In addition, the comments within the code is highlighted, so the details are helpful. Thanks to [@everzet](https://github.com/everzet)!
