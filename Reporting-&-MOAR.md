@@ -17,10 +17,11 @@ So for our example above the report would be available by opening `reports/sauce
 
 ![Reporting via saucey](http://testweb.pw/adcade/images/saucey-io-report-2.png "Reports")
 
-###More
 
-See `config/setup.md` for more on how this framework was set up.  
-
+##MOAR
+* Find out more @ [http://saucey.io](http://saucey.io)  
+* Fork the repo @ [https://github.com/saucey-io/saucey.git](https://github.com/saucey-io/saucey.git) 
+* See [winery-setup](https://github.com/getsaucey/saucey/wiki/The-Winery) for more on how this framework was set up.  
 * More on Behat [here](http://docs.behat.org/en/v3.0/)  
-* More on Mink [here](http://mink.behat.org/en/latest/)  
-* More on Pear [here](http://pear.php.net/)  
+* .. Mink [here](http://mink.behat.org/en/latest/)  
+* .. Pear [here](http://pear.php.net/)

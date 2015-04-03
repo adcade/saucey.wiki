@@ -15,3 +15,11 @@ This framework allows testers to:
 * Set server-side, front-end and functional assertions
 * Report coverage and pass-fail status of suites
 * Connect test suite(s) to a continuous integration system of choice
+
+##MOAR
+* Find out more @ [http://saucey.io](http://saucey.io)  
+* Fork the repo @ [https://github.com/saucey-io/saucey.git](https://github.com/saucey-io/saucey.git) 
+* See [winery-setup](https://github.com/getsaucey/saucey/wiki/The-Winery) for more on how this framework was set up.  
+* More on Behat [here](http://docs.behat.org/en/v3.0/)  
+* .. Mink [here](http://mink.behat.org/en/latest/)  
+* .. Pear [here](http://pear.php.net/)
