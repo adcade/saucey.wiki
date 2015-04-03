@@ -4,4 +4,5 @@
 1. [Caveats & Issues](https://github.com/adcade/saucey/wiki/Caveats-&-Issues)
 1. [The Cellar (gherkin steps)](https://github.com/adcade/saucey/wiki/The-Cellar)  
 1. [The Winery (set up)](https://github.com/adcade/saucey/wiki/The-Winery)  
+1. [Release Notes](https://github.com/adcade/saucey/wiki/Release-Notes)  
 1. [The Future](https://github.com/adcade/saucey/wiki/The-Future)  
