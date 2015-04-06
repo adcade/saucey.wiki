@@ -352,8 +352,8 @@ Checks, that checkbox with specified in|name|label|value is unchecked.
 ####Then the checkbox `"(?P<checkbox>(?:[^"]|\\")*)"` is unchecked/not checked
 Checks, that checkbox with specified in|name|label|value is unchecked.
 
-And the "villains" checkbox should be unchecked
-Then the "villains" checkbox is not checked
+	And the "villains" checkbox should be unchecked
+	Then the "villains" checkbox is not checked
 	
 ####Then I should see `(?P<num>\d+)` `"(?P<element>[^"]*)"` element(s)
 Checks, that (?P<num>\d+) CSS elements exist on the page
@@ -432,6 +432,7 @@ Sends HTTP request to specific URL with field values from Table.
 	   | userId | 27 |
 	   | username | bruceWayne |
 	   | password | iLoveBats123 |
+	   
 	When I send a GET request to "/heroes/list" with values:
 	   | userId | 27 |
 	   | username | bruceWayne |
@@ -590,24 +591,24 @@ Calls specified command with text
 Calls specified command with text
 
 	Given I called "/heroes/list" with the following body text:
-		   """
-		   [
-		     {
-		       "body": "I am not batman I take serious offense to any claims suggesting such outlandish remarks.",
-			   "id" : 1
-			 }
-		   ]
-		   """
-	
+	   """
+	   [
+	     {
+	       "body": "I am not batman I take serious offense to any claims suggesting such outlandish remarks.",
+		   "id" : 1
+		 }
+	   ]
+	   """
+
 	When I called "/heroes/list" with the following body text:
-		   """
-		   [
-		     {
-		       "body": "I am not batman I take serious offense to any claims suggesting such outlandish remarks.",
-			   "id" : 1
-			 }
-		   ]
-		   """
+	   """
+	   [
+	     {
+	       "body": "I am not batman I take serious offense to any claims suggesting such outlandish remarks.",
+		   "id" : 1
+		 }
+	   ]
+	   """
 	
 ####Given I called `"(\S+)"` with the following value(s):
 Calls specified command with fields
