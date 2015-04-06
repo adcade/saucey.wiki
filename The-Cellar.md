@@ -45,13 +45,13 @@ The following information & step definitions are available by running: `vendor/b
 	
 ####When I click on the element with xpath `\'([^\']*)\'`
 
-	When I click on the element with xpath `'//*[@id="find-out-who-batman-is"]'`
-	And I click on the element with xpath `'//*[@id="find-out-who-batman-is"]'`
+	When I click on the element with xpath '//*[@id="find-out-who-batman-is"]'
+	And I click on the element with xpath '//*[@id="find-out-who-batman-is"]'
 
 ####Given I click on the element with xpath `"([^"]*)"`
-	
-	When I click on the element with xpath `'//*[@id="find-out-who-batman-is"]'`
-	And I click on the element with xpath `'//*[@id="find-out-who-batman-is"]'`
+
+	When I click on the element with xpath '//*[@id="find-out-who-batman-is"]'
+	And I click on the element with xpath '//*[@id="find-out-who-batman-is"]'
 	
 ####Given I click `"([^"]*)"/`
 	Given I click "css-class"
