@@ -1,49 +1,44 @@
 #Pour a glass
-Install all dependancies through composer, if you run in to any issues please see `Dependancies` below examples.
+To make things simpler, we'll use [Robo](https://github.com/Codegyre/Robo) for all of our task management needs. Install all dependancies through composer, if you run in to any issues please see the [wiki](https://github.com/withpulp/saucey/wiki/). For all instances of `<tag>` replace it with the tag for the test suite. For example, for my tests in **features/getSaucey** the tag is `saucey`.
 
 1. From the root of the project, run:
 
-		php composer.phar install
-
-	*or, if you've cloned/forked this repo before, run:*
-
-		php composer.phar update
-
+		bin/robo composer
 
 2. Then run:
 
-		./saucey init
+		bin/robo saucey:init
 
-3. For testing against the `cloud`:
+3. For testing `locally`:
 
-		./saucey drunk @<tag> <environment> <browser>
+		bin/robo saucey:tipsy <tag> <browser>
 
-4. For testing `locally`:
+4. For testing against the `cloud`, you have to do three things (see [drunk](https://github.com/withpulp/saucey#cloud-w-saucelabs---drunk)). Set up SauceLabs to use your account:
 
-		./start_selnium <environment>
+		vendor/sauce/connect/bin/sauce_connect user_name access_key
+		
+	and:
+		
+		vendor/sauce_config user_name access_key
+	
+	then, run:
 
-	*then*
-
-		./saucey sober @<tag> <browser>
+		bin/robo saucey:tipsy <tag> <environment> <browser>
 
 ##Shots! (examples)
 ###Local w/ [Selenium](http://docs.seleniumhq.org/) - Tipsy
 
-1. Initialize saucey by running:
+1. Initialize the framework by running:
 
-		./saucey init
+		bin/robo saucey:init
 
-2. Start selenium via:
+2. Run a sanity suite via:
 
-		./start_selenium mac
+		bin/robo saucey:tipsy 'saucey chrome'
 
-3. Open a new tab with `CMD` + `T`
-4. Run a sanity suite via:
+3. Robo should be running the test suite, upon completion it should open a newly generated report.
 
-		./saucey tipsy api chrome
-
-5. Open a new finder window, then open `reports/saucey_report_api.html`
-6. Press "Feature: I want to make sure this test suite is up and running" to open detail view for that test suite. You should see a bunch of tests running, like:
+4. Upon opening `reports/saucey_report.html` You should see a bunch of tests that look like:
 
 ```gherkin
 Feature: SOAP & REST API Funtionality
@@ -72,34 +67,17 @@ Feature: SOAP & REST API Funtionality
 ###Cloud w/ [SauceLabs](saucelabs.com) - Drunk
 1. Initialize saucey by running:
 
-		./saucey init
+		bin/robo saucey:init
 
-2. Sign up and register for a **free** [SauceLabs](https://saucelabs.com/) account.
+2. To point **saucey** to SauceLabs, you'd need your `user_name` and `access_key`. Sign up and register for a **free** [SauceLabs](https://saucelabs.com/) account.
 3. Get your username and api-key. *Should be available via /account.* Copy the info into your clipboard.
-4. Open the `behat.yml` file with your favorite IDE and replace all instances of username:api-key with your real user name and api-key. Save.
-5. Run a sanity suite via:
+4. Open the `behat.yml` file with your favorite IDE and replace all instances of `username:api-key` with your username (used to log in) and api-key. Save.
+5. Run a sanity suite via:  
 
-		./saucey drunk web mac chrome
+		bin/robo saucey:drunk 'web mac chrome'
 
 6. Then, go to [https://saucelabs.com/account](https://saucelabs.com/) and view your running/completed tests. Navigate through and download meta-data, screenshots and video recordings of the entire suite.
-
-###Mobile & Tablet
-For iOS:
-
-	./saucey drunk check ios_phone
-
-	./saucey drunk check ios_tablet
-
-	./saucey drunk check ios_tablet_landscape
-
-For Android:
-
-	./saucey drunk check android_phone
-
-	./saucey drunk check android_tablet
-
-	./saucey drunk check android_tablet_landscape
-
+		
 ####localhost testing on the cloud
 To test something on a localhost in the cloud, you can open a tunnel with sauce connect. With your username and api-key/access_key from the steps above, run:
 
@@ -109,8 +87,28 @@ To start the connect tunnel:
 
 	vendor/sauce/connect/bin/sauce_connect 
 
+
+###Mobile & Tablet
+For iOS:
+
+	bin/robo saucey:drunk '<tag> ios_phone'
+
+	bin/robo saucey:drunk '<tag> ios_tablet'
+
+	bin/robo saucey:drunk '<tag> ios_tablet_landscape'
+
+For Android:
+
+	bin/robo saucey:drunk '<tag> android_phone'
+
+	bin/robo saucey:drunk '<tag> android_tablet'
+
+	bin/robo saucey:drunk '<tag> android_tablet_landscape'
+
+
+
 ## Dependancies
-On Mac OS X, (with the exception of LAMP for Windows) saucey requires the below dependancies. For now, the `Pour a glass` section above should cover all dependancies. However, if there are errors thrown upon running `php composer.phar install` or `php composer.phar update` in terminal you can reference the sources below. They should also be maintained. 
+On Mac OS X, (with the exception of LAMP for Windows) saucey requires the below dependancies. For now, the [Pour a glass](https://github.com/withpulp/saucey#pour-a-glass) section above should cover all dependancies. However, if there are errors thrown upon running `php composer.phar install` or `php composer.phar update` in terminal you can reference the sources below. They should also be maintained. 
 
 
 1. [XCode](https://developer.apple.com/xcode/downloads/) & [Developer Tools](http://stackoverflow.com/questions/9329243/xcode-4-4-and-later-install-command-line-tools)
