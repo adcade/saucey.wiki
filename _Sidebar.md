@@ -1,8 +1,0 @@
-1. [Home](https://github.com/getSaucey/saucey/wiki)  
-1. [Get Started](https://github.com/getSaucey/saucey/wiki/Get-Started)   
-1. [Reporting & MOAR](https://github.com/getSaucey/saucey/wiki/Reporting-&-MOAR)  
-1. [Caveats & Issues](https://github.com/getSaucey/saucey/wiki/Caveats-&-Issues)
-1. [The Cellar (gherkin steps)](https://github.com/getSaucey/saucey/wiki/The-Cellar)  
-1. [The Winery (set up)](https://github.com/getSaucey/saucey/wiki/The-Winery)  
-1. [Release Notes](https://github.com/getSaucey/saucey/wiki/Release-Notes)  
-1. [The Future](https://github.com/getSaucey/saucey/wiki/The-Future)  
