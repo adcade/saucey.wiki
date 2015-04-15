@@ -13,7 +13,7 @@ For all instances of `<tag>` replace it with the tag for the test suite. For exa
 		
 3. From here, robo takes control, run:
 
-		bin/robo sauce:init
+		bin/robo saucey:init
 
 4. For testing `locally`:
 
@@ -31,6 +31,22 @@ For all instances of `<tag>` replace it with the tag for the test suite. For exa
 
 		bin/robo saucey:tipsy '<tag> <environment>' <browser>
 
+##Winery
+
+1. Run the `Winery-Test-Suite` with:
+
+		bin/robo saucey:winery-test
+
+	Notice this opens `report/saucey_report.html`
+
+2. Additionally, you can just open the `winery` via:
+
+		bin/robo saucey:winery
+		
+	Then, go to [http://127.0.0.1:7890](http://127.0.0.1:7890) 
+	
+	Be sure to checkout the `Browser-Based Inspector` @ [http://127.0.0.1:7890/client/#anonymous](http://127.0.0.1:7890/client/#anonymous)
+	
 ##Shots! (examples)
 ###Local w/ [Selenium](http://docs.seleniumhq.org/) - Tipsy
 
