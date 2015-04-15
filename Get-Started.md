@@ -1,17 +1,19 @@
-#Pour a glass
-To make things simpler, we'll use [Robo](https://github.com/Codegyre/Robo) for all of our task management needs. Install all dependancies through composer, if you run in to any issues please see the [wiki](https://github.com/withpulp/saucey/wiki/). For all instances of `<tag>` replace it with the tag for the test suite. For example, for my tests in **features/getSaucey** the tag is `saucey`.
+#Pour a glass (Init & Install)
+To make things simpler, we'll use [Robo](https://github.com/Codegyre/Robo) for all of our task management needs. Lets install it! Install all dependancies through composer, if you run in to any issues please see the [wiki](https://github.com/withpulp/saucey/wiki/). 
+
+For all instances of `<tag>` replace it with the tag for the test suite. For example, for my tests in **features/getSaucey** the tag is `saucey`.
 
 1. From the root of the project, run:
 
-		bin/robo composer
+		sh run/saucey.sh init
 
 2. Then run:
 
-		bin/robo saucey:init
+		sh run/saucey.sh install
+		
+3. From here, robo takes control, for testing `locally`:
 
-3. For testing `locally`:
-
-		bin/robo saucey:tipsy <tag> <browser>
+		bin/robo saucey:tipsy '<tag> <browser>'
 
 4. For testing against the `cloud`, you have to do three things (see [drunk](https://github.com/withpulp/saucey#cloud-w-saucelabs---drunk)). Set up SauceLabs to use your account:
 
@@ -23,22 +25,19 @@ To make things simpler, we'll use [Robo](https://github.com/Codegyre/Robo) for a
 	
 	then, run:
 
-		bin/robo saucey:tipsy <tag> <environment> <browser>
+		bin/robo saucey:tipsy '<tag> <environment>' <browser>
 
 ##Shots! (examples)
 ###Local w/ [Selenium](http://docs.seleniumhq.org/) - Tipsy
 
-1. Initialize the framework by running:
-
-		bin/robo saucey:init
-
-2. Run a sanity suite via:
+1. Given you've installed via `init & install` from above
+2. Run local examples via:
 
 		bin/robo saucey:tipsy 'saucey chrome'
 
 3. Robo should be running the test suite, upon completion it should open a newly generated report.
 
-4. Upon opening `reports/saucey_report.html` You should see a bunch of tests that look like:
+4. `reports/saucey_report.html` should be opened, you should see a bunch of tests that look like:
 
 ```gherkin
 Feature: SOAP & REST API Funtionality
@@ -65,10 +64,7 @@ Feature: SOAP & REST API Funtionality
 ```
 
 ###Cloud w/ [SauceLabs](saucelabs.com) - Drunk
-1. Initialize saucey by running:
-
-		bin/robo saucey:init
-
+1. Given you've installed via `init & install` from above
 2. To point **saucey** to SauceLabs, you'd need your `user_name` and `access_key`. Sign up and register for a **free** [SauceLabs](https://saucelabs.com/) account.
 3. Get your username and api-key. *Should be available via /account.* Copy the info into your clipboard.
 4. Open the `behat.yml` file with your favorite IDE and replace all instances of `username:api-key` with your username (used to log in) and api-key. Save.
