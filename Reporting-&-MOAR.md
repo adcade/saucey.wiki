@@ -11,8 +11,8 @@ View real output reports below:
 
 So for our example above the report would be available by opening `reports/saucey_report_api.html` or `reports/saucey_report_web.html`. The report should look something like the below:
 
-![Reporting via saucey](http://testweb.pw/adcade/media/saucey-io-report.png "Reports")
+![Reporting via saucey](http://testweb.pw/adcade/images/saucey-io-report.png "Reports")
 
 -and-
 
-![Reporting via saucey](http://testweb.pw/adcade/media/saucey-io-report-2.png "Reports")
+![Reporting via saucey](http://testweb.pw/adcade/images/saucey-io-report-2.png "Reports")
