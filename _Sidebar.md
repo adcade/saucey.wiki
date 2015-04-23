@@ -1,5 +1,5 @@
-* [Home](Home.md)
-* [Get Started](Get-Started.md)
+* [Home](Home)
+* [Get Started](Get-Started)
 * []()
 * []()
 * []()
