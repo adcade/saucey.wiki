@@ -1,5 +1,5 @@
-* [Home](./wiki/Home.md)
-* [Get Started](./wiki/Get-Started.md)
+* [Home](Home.md)
+* [Get Started](Get-Started.md)
 * []()
 * []()
 * []()
