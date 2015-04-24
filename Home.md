@@ -24,6 +24,8 @@ This framework allows testers to:
 * Connect test suite(s) to a continuous integration system of choice.
 
 ##What's inside
+* [Selenium](http://docs.seleniumhq.org/)
+* [PhantomJS](http://phantomjs.org/)
 * [Behat](http://docs.behat.org/en/v3.0/)  
 * [Pear](http://pear.php.net/)
 * [Mink](http://mink.behat.org/en/latest/)  
