@@ -16,7 +16,7 @@ This framework allows testers to:
 * Evaluate `REST/SOAP API` endpoints with business-logic driven code.
 * Run `load & performance` tests.
 * Hook a Browser-Based Web Inspector to your app
-* Assert against `Network/XHR` & `console logs`, DOM`, etc.
+* Assert against `Network/XHR` & `console logs`, `DOM`, etc.
 * Test UI elements with user-driven logic.
 * Verify arrangement of files and directories; availability of assets.
 * Set server-side, front-end and functional assertions.
